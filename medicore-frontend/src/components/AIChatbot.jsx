@@ -1,4 +1,3 @@
-// File: src/components/AIChatbot.jsx
 import React, { useState, useRef, useEffect, useContext } from 'react';
 import { Bot, X, MessageSquare } from 'lucide-react';
 import { AppContext } from '../context/AppContext.jsx';
