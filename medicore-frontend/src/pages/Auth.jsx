@@ -4,13 +4,13 @@ import { AppContext } from '../context/AppContext.jsx';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
-// 1. Removed the old 'onLogin' prop since we use global Context now
+
 export default function Auth() {
   const { login } = useContext(AppContext);
   const navigate = useNavigate();
 
   const [isLoginMode, setIsLoginMode] = useState(true);
-  const [error, setError] = useState(''); // Added to show backend errors
+  const [error, setError] = useState(''); 
   
   const [formData, setFormData] = useState({
     username: '',
@@ -18,10 +18,10 @@ export default function Auth() {
     password: ''
   });
 
-  // 2. Upgraded to async Axios call
+  
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError(''); // Clear old errors
+    setError(''); 
 
     const endpoint = isLoginMode ? '/api/auth/login' : '/api/auth/register';
 
@@ -40,10 +40,9 @@ export default function Auth() {
         // SUCCESSFUL REGISTRATION: Switch to login mode
         alert("Registration successful! Please log in.");
         setIsLoginMode(true);
-        setFormData({ ...formData, password: '' }); // Clear password for security
+        setFormData({ ...formData, password: '' }); 
       }
     } catch (err) {
-      // If Spring Boot sends back an error (like "Invalid Password" or "Username Taken")
       setError(err.response?.data || 'An error occurred connecting to the server.');
     }
   };
@@ -137,7 +136,7 @@ export default function Auth() {
               type="button"
               onClick={() => {
                 setIsLoginMode(!isLoginMode);
-                setError(''); // Clear errors when switching modes
+                setError(''); 
               }} 
               className="text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors"
             >

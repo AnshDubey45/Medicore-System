@@ -17,7 +17,7 @@ export default function AIChatbot() {
   // Dragging State
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
-  const [hasDragged, setHasDragged] = useState(false); // NEW: Tracks if a drag occurred
+  const [hasDragged, setHasDragged] = useState(false); 
   const dragStart = useRef({ x: 0, y: 0, initX: 0, initY: 0 });
 
   // Set initial position to bottom right on first load
@@ -28,7 +28,7 @@ export default function AIChatbot() {
   // --- DRAG LOGIC ---
   const handlePointerDown = (e) => {
     setIsDragging(true);
-    setHasDragged(false); // Reset drag status on every new click
+    setHasDragged(false); 
     dragStart.current = { x: e.clientX, y: e.clientY, initX: position.x, initY: position.y };
     e.currentTarget.setPointerCapture(e.pointerId);
   };

@@ -1,4 +1,3 @@
-// File: src/components/Header.jsx
 import React, { useState, useContext } from 'react';
 import { AppContext } from '../context/AppContext.jsx';
 import { Search, Bell, X, AlertCircle, Package } from 'lucide-react';

@@ -1,9 +1,7 @@
 import axios from 'axios';
 
-// 1. Set the base URL for your Spring Boot backend.
 const API_BASE_URL = 'http://localhost:8081/api';
 
-// 2. Create an Axios instance.
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   headers: {

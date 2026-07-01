@@ -1,4 +1,3 @@
-// File: src/pages/BillingHistory.jsx
 import React, { useContext, useState } from 'react';
 import { AppContext } from '../context/AppContext.jsx';
 import { FileText, Search } from 'lucide-react';
