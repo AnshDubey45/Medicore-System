@@ -1,7 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { X } from 'lucide-react';
 import { AppContext } from '../context/AppContext.jsx';
-import axios from 'axios'; // IMPORT AXIOS
+import axios from 'axios';
 
 export default function AddMedicineModal({ onClose }) {
   const { medicines, setMedicines } = useContext(AppContext);

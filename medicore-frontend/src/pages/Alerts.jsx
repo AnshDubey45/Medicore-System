@@ -1,4 +1,3 @@
-// File: src/pages/Alerts.jsx
 import React, { useContext } from 'react';
 import { AppContext } from '../context/AppContext.jsx';
 import { AlertTriangle } from 'lucide-react';
@@ -16,7 +15,7 @@ export default function Alerts() {
   
   const expiringSoon = medicines.filter(m => {
     const expDate = new Date(m.expiry);
-    // It must be before the 30-day mark, but AFTER today (not already expired)
+    // It must be before the 30-day mark, but AFTER today 
     return expDate <= thirtyDaysFromNow && expDate >= today;
   });
 

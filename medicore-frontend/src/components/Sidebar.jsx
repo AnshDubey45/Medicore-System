@@ -1,4 +1,3 @@
-// File: src/components/Sidebar.jsx
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom'; 
 import { Pill, LayoutDashboard, Receipt, AlertTriangle, Activity, LogOut, ChevronLeft, ChevronRight, BrainCircuit, History } from 'lucide-react';
@@ -35,7 +34,7 @@ export default function Sidebar({ user, onLogout }) {
         <Activity className="w-8 h-8 text-blue-600 flex-shrink-0" />
         {isExpanded && <h1 className="ml-3 text-2xl font-extrabold text-blue-900 tracking-tight whitespace-nowrap">MediCore</h1>}
       </div>
-      
+    {/* Navigation between pages */}  
       <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto overflow-x-hidden">
         <NavItem to="/" icon={LayoutDashboard} label="Dashboard" />
         <NavItem to="/inventory" icon={Pill} label="Inventory" />

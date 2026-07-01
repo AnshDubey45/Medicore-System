@@ -1,4 +1,3 @@
-// File: src/context/AppContext.jsx
 import React, { createContext, useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -20,14 +19,14 @@ export function AppProvider({ children }) {
 
 const login = (userData) => {
   setCurrentUser(userData);
-  localStorage.setItem('medicore_user', JSON.stringify(userData)); // Save to browser memory
+  localStorage.setItem('medicore_user', JSON.stringify(userData)); 
 };
 
 const logout = () => {
   setCurrentUser(null);
-  localStorage.removeItem('medicore_user'); // Delete from browser memory
+  localStorage.removeItem('medicore_user'); 
 };
-  // FETCH DATA FROM ORACLE ON STARTUP
+  // FETCH DATA FROM DB ON STARTUP
   useEffect(() => {
     // 1. Fetch Inventory
     axios.get('http://localhost:8081/api/medicines')
@@ -47,7 +46,7 @@ const logout = () => {
   const addBill = (newBill) => {
     setBills((prevBills) => [newBill, ...prevBills]);
     
-    // Decrease the visual stock on the frontend (we will sync this to Oracle's backend next)
+    // Decrease the visual stock 
     setMedicines((prevMeds) =>
       prevMeds.map((med) => {
         const itemSold = newBill.items?.find((item) => item.id === med.id);

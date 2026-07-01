@@ -1,4 +1,3 @@
-// File: src/pages/Inventory.jsx
 import React, { useContext, useState } from 'react'; 
 import { AppContext } from '../context/AppContext.jsx';
 import { Trash2, Plus } from 'lucide-react'; 

@@ -7,10 +7,10 @@ import {
 } from 'recharts';
 
 export default function Dashboard() {
-  // 1. Bring in BOTH bills and medicines from Oracle via Context
+  
   const { bills, medicines } = useContext(AppContext);
 
-  // OPTIMIZATION 1: Top-Level Metrics
+  //  1: Top-Level Metrics
   const { totalRevenue, totalOrders, uniqueCustomers } = useMemo(() => {
     return {
       totalRevenue: bills.reduce((sum, b) => sum + b.total, 0),
@@ -19,7 +19,7 @@ export default function Dashboard() {
     };
   }, [bills]);
 
-  // OPTIMIZATION 2: Synchronize Sales Analytics with Oracle Bills
+  //  2: Synchronize Sales Analytics with Oracle Bills
   const salesData = useMemo(() => {
     const monthlySales = {
       Jan: 0, Feb: 0, Mar: 0, Apr: 0, May: 0, Jun: 0,
@@ -41,17 +41,17 @@ export default function Dashboard() {
     }));
   }, [bills]);
 
-  // OPTIMIZATION 3: Synchronize Top Selling with Real Data
+  //  3: Synchronize Top Selling with Real Data
   const topSellingData = useMemo(() => {
     if (!medicines || medicines.length === 0) return [];
 
-    // 1. FILTER: Only look at medicines that have actually been sold! 
+    //  FILTER: Only look at medicines that have actually been sold! 
     const actuallySold = medicines.filter(med => (med.sold || 0) > 0);
 
-    // 2. SORT: Order them from highest sales to lowest, and take the top 4
+    //  SORT: Order them from highest sales to lowest, and take the top 4
     const sortedMeds = actuallySold.sort((a, b) => b.sold - a.sold).slice(0, 4);
 
-    const colors = ['#3b82f6', '#8b5cf6', '#ec4899', '#f43f5e'];
+    const colors = ['#307afa', '#8b5cf6', '#ec4899', '#f43f5e'];
 
     return sortedMeds.map((med, index) => ({
       name: med.name.split(' ')[0], 

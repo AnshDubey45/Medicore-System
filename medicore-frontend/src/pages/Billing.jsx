@@ -1,7 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { AppContext } from '../context/AppContext.jsx';
 import { ShoppingCart, Plus, Trash2, CheckCircle } from 'lucide-react';
-import axios from 'axios'; // 1. ADD AXIOS IMPORT
+import axios from 'axios'; 
 
 export default function Billing() {
   const { medicines, setMedicines, addBill } = useContext(AppContext);
@@ -31,9 +31,6 @@ export default function Billing() {
 
   const calculateTotal = () => cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
-  // 2. UPDATE THIS FUNCTION TO BE ASYNC AND CALL AXIOS
-  // ... (Keep your cart states and handleAddToCart exactly the same) ...
-
   const handleCheckout = async () => {
     if (cart.length === 0) return;
 
@@ -60,15 +57,15 @@ export default function Billing() {
         if (purchasedItem) {
           return {
             ...med,
-            quantity: med.quantity - purchasedItem.qty, // Deduct stock
-            sold: (med.sold || 0) + purchasedItem.qty     // Increase sold count
+            quantity: med.quantity - purchasedItem.qty, 
+            sold: (med.sold || 0) + purchasedItem.qty    
           };
         }
         return med;
       });
       setMedicines(updatedMedicines); 
       
-      // 4. Clear the cart
+      // Clear the cart
       setCart([]);
       setCustomerName('');
       alert("Transaction successful! Invoice saved permanently to Medicore Database.");
