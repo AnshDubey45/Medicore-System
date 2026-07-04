@@ -1,41 +1,83 @@
-# 🏥 MediCore: Intelligent Medical Store Inventory & Billing System
+# 💊 MediCore: AI Powered Medical Store Management System
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-F2F4F9?style=for-the-badge&logo=spring-boot)
 ![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)
 ![Google Gemini API](https://img.shields.io/badge/Google_Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white)
 
-MediCore is a full-stack, AI-integrated management system engineered specifically for pharmacists and medical supplier. By strictly avoiding unnecessary customer-facing e-commerce flows, the application provides a streamlined, high-speed administrative interface for point-of-sale billing, live inventory tracking, and AI-driven pharmacological insights.
+MediCore is a full-stack, AI-integrated management system engineered specifically for pharmacists and medical suppliers. By strictly avoiding unnecessary customer-facing e-commerce flows, the application provides a streamlined, high-speed administrative interface for point-of-sale billing, live inventory tracking, and AI-driven pharmacological insights.
 
 ## ✨ Key Features
 
-* **Transaction-Safe Billing:** Seamless checkout system that automatically syncs and deducts inventory quantities the moment a bill is generated.
-* **Real-Time Inventory Management:** Dedicated supplier and pharmacist views with automated low-stock alerts (e.g., highlighting items with < 10 units remaining).
-* **Dual-Capability AI Assistant (RAG Pipeline):** Integrated with Google's Gemini AI to serve as a smart assistant that can analyze live financial metrics (revenue, asset value) AND recommend generic medical substitutes by cross-referencing patient symptoms specifically with the store's existing database catalog.
-* **Enterprise Frontend Architecture:** Utilizes a centralized API Abstraction Layer (Axios instances) for highly scalable, decoupled network routing.
+* **Interactive Analytics Dashboard:** Tracks lifetime statistics including Total Revenue (in ₹), Total Customers, and Total Orders. Includes interactive visual charts for monthly Sales Analytics and Top Selling items.
+* **Smart POS Billing:** A fast and intuitive Point of Sale (POS) interface for quick checkout. You can add items to a cart, view subtotals, and complete orders which are saved permanently to the database.
+* **Comprehensive Billing History:** Features a searchable ledger of all past transactions, displaying Invoice IDs, client names, units sold, total amounts, and paid transaction status.
+* **Proactive Alerts Engine:** Eliminates manual stock checks. The system automatically flags medicines with low stock (Quantity < 10) or expiring within 30 days, complete with a notification drawer for immediate visibility.
+* **Context-Aware AI Assistant:** A draggable, floating "AI Pharmacist" powered by the Gemini API. It reads live backend data to answer operational queries (like specific revenue details) and can suggest treatments (e.g., recommending Paracetamol for a fever) based strictly on your active inventory.
 
-## 💻 Technology Stack
+## 🛠️ Tech Stack
 
-### Frontend (User Interface)
+**Frontend**
 * **Framework:** React.js
-* **Styling:** CSS / Tailwind
-* **Network Client:** Axios (Custom `apiClient` configurations)
+* **Styling:** Tailwind CSS
+* **Icons & Charts:** Lucide Icons, Recharts
+* **State Management:** React Context API (`AppContext`)
 
-### Backend (Core Logic & Security)
-* **Framework:** Java Spring Boot
-* **Data Access:** Spring Data JPA / Hibernate (`@Transactional` management)
+**Backend**
+* **Framework:** Spring Boot (Java)
+* **ORM:** Spring Data JPA / Hibernate
 * **Database:** MySQL
+* **AI Integration:** Google Gemini API 
 
-### External Integrations
-* **Artificial Intelligence:** Google Generative AI (Gemini Flash)
+## 📂 Project Structure
 
-## 🏗️ System Architecture & Monorepo Setup
+The repository is built with a clean separation of concerns, divided into a React frontend and a Spring Boot backend.
 
-This project uses a Monorepo structure, containing both the client and server environments in a single repository with layered `.gitignore` security to protect API keys and database credentials.
+### Backend (`/java/com.medicore.backend`)
+* **`config/`**: Contains the `DatabaseSeeder` for initial data population.
+* **`controller/`**: Handles API endpoints (`AuthController`, `BillController`, `ChatController`, `MedicineController`).
+* **`model/`**: Entity definitions (`User`, `Medicine`, `Bill`, `ItemDTO`).
+* **`repository/`**: Database interaction interfaces extending `JpaRepository`.
+* **`service/`**: Core business logic and application execution (`BackendApplication`).
 
-```text
-Medicore-System/
-├── medicore-frontend/       # React UI, API services, and components
-├── medicore-backend/        # Spring Boot REST API, Models, Repositories
-├── .gitignore               # Root security rules
-└── README.md
+### Frontend (`/src`)
+* **`components/`**: Reusable UI elements (`Header`, `Sidebar`, `AIChatbot`, `AddMedicineModal`).
+* **`pages/`**: Main route views (`Dashboard`, `Inventory`, `Billing`, `BillingHistory`, `Alerts`, `Auth`).
+* **`context/`**: Global state management (`AppContext.jsx`).
+* **`services/`**: API client configurations (`api.js`).
+
+## 🚀 Getting Started
+
+### Prerequisites
+* Node.js and npm installed
+* Java 17 or higher installed
+* MySQL Server running
+* A valid Google Gemini API Key
+
+### 1. Database Setup
+Create a new MySQL database named `medicore`. The tables will be automatically generated by Hibernate when the backend starts.
+```sql
+CREATE DATABASE medicore;
+```
+
+### 2. Backend Setup
+Navigate to the backend directory and configure your application.properties file with your database credentials and Gemini API key:
+
+```properties
+spring.datasource.username=your_mysql_username
+spring.datasource.password=your_mysql_password
+gemini.api.key=your_gemini_api_key
+```
+
+### 3. Frontend Setup
+Navigate to the medicore-frontend directory, install the dependencies, and start the development server:
+
+```bash
+npm install
+npm run dev
+```
+
+The React app will typically be available at http://localhost:5173.
+
+
+
