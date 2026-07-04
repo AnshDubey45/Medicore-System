@@ -68,6 +68,7 @@ spring.datasource.username=your_mysql_username
 spring.datasource.password=your_mysql_password
 gemini.api.key=your_gemini_api_key
 ```
+Run the Spring Boot application. It will start on http://localhost:8081 (or your configured port).
 
 ### 3. Frontend Setup
 Navigate to the medicore-frontend directory, install the dependencies, and start the development server:
